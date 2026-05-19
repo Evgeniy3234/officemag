@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тестовое задание — ОфисМаг</title>
+    <style>
+        :root {
+            --primary-color: #0056b3;
+            --primary-hover: #004085;
+            --bg-color: #f4f6f9;
+            --card-bg: #ffffff;
+            --text-main: #2d3748;
+            --text-muted: #718096;
+            --border-color: #e2e8f0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.5;
+            margin: 0;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1a202c;
+            margin: 0 0 10px 0;
+        }
+
+        .subtitle {
+            font-size: 16px;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        /* Сетка для карточек тасок */
+        .task-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            padding: 0;
+            margin: 0;
+            list-style: none;
+        }
+
+        .task-card a {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
+            min-height: 100px;
+            padding: 20px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            text-decoration: none;
+            color: var(--text-main);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+            box-sizing: border-box;
+        }
+
+        .task-card a:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary-color);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        .task-number {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            background: #edf2f7;
+            padding: 4px 8px;
+            border-radius: 6px;
+        }
+
+        .task-card a:hover .task-number {
+            background: var(--primary-color);
+            color: #fff;
+        }
+
+        .task-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin: 0;
+            color: #1a202c;
+        }
+
+        .task-desc {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Тестовое задание</h1>
+        <p class="subtitle">Frontend-разработчик (Веб-технолог) | ОфисМаг</p>
+    </header>
+
+    <ul class="task-grid">
+        
+        <li class="task-card">
+            <a href="./text/index.html">
+                <div class="task-header">
+                    <span class="task-number">Таска 1</span>
+                </div>
+                <p class="task-title">Текст</p>
+                <span class="task-desc">Работа с текстовым контентом</span>
+            </a>
+        </li>
+
+        <li class="task-card">
+            <a href="./form/index.html">
+                <div class="task-header">
+                    <span class="task-number">Таска 2</span>
+                </div>
+                <p class="task-title">Форма</p>
+                <span class="task-desc">Форма ввода</span>
+            </a>
+        </li>
+
+        <li class="task-card">
+            <a href="./just-buttons/index.html">
+                <div class="task-header">
+                    <span class="task-number">Таска 3</span>
+                </div>
+                <p class="task-title">Кнопки</p>
+                <span class="task-desc">Набор кнопок</span>
+            </a>
+        </li>
+
+        <li class="task-card">
+            <a href="./scheme/index.html">
+                <div class="task-header">
+                    <span class="task-number">Таска 4</span>
+                </div>
+                <p class="task-title">Схема</p>
+                <span class="task-desc">Сложная с позиционирование элементов</span>
+            </a>
+        </li>
+
+        <li class="task-card">
+            <a href="./slider/index.html">
+                <div class="task-header">
+                    <span class="task-number">Таска 5</span>
+                </div>
+                <p class="task-title">Витрина</p>
+                <span class="task-desc">Сетка товаров / карточек с адаптивом</span>
+            </a>
+        </li>
+
+        <li class="task-card">
+            <a href="./black-page/fix-index.html">
+                <div class="task-header">
+                    <span class="task-number">Таска 6</span>
+                </div>
+                <p class="task-title">Черная страница</p>
+                <span class="task-desc">Debag веб страницы</span>
+            </a>
+        </li>
+
+        <li class="task-card">
+            <a href="./beautiful-button/index-old.html">
+                <div class="task-header">
+                    <span class="task-number">Таска 7</span>
+                </div>
+                <p class="task-title">Старая кнопка</p>
+                <span class="task-desc">Ретро-стилизация кнопки</span>
+            </a>
+        </li>
+
+        <li class="task-card">
+            <a href="./beautiful-button/index-beautiful.html">
+                <div class="task-header">
+                    <span class="task-number">Таска 8</span>
+                </div>
+                <p class="task-title">Красивая кнопка</p>
+                <span class="task-desc">Современная стилизация кнопки</span>
+            </a>
+        </li>
+
+    </ul>
+</div>
+
+</body>
+</html>

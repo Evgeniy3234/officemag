@@ -1,0 +1,316 @@
+/* Подключение красивого современного шрифта */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,700;1,400&family=Fira+Code:wght@400;600&display=swap');
+
+:root {
+    /* Основная палитра */
+    --bg-color: #f8fafc;
+    --text-color: #334155;
+    --heading-color: #0f172a;
+    --primary-color: #6366f1;
+    --accent-color: #ec4899;
+
+    /* Шрифты */
+    --font-main: 'Inter', sans-serif;
+    --font-serif: 'Playfair Display', serif;
+    --font-code: 'Fira Code', monospace;
+
+    /* Дополнительные цвета, вынесенные из кода */
+    --white: #ffffff;
+    --shadow-light: rgba(0, 0, 0, 0.03);
+    
+    --badge-bg: #e0e7ff;
+    --lead-text-color: #475569;
+    --separator-color: #cbd5e1;
+    
+    /* Стили выделения (mark, del, ins) */
+    --mark-bg: #fef08a;
+    --mark-text: #854d0e;
+    --del-text: #94a3b8;
+    --del-decoration: #ef4444;
+    --ins-text: #15803d;
+    --ins-bg: #dcfce7;
+    
+    /* Цитаты и списки */
+    --quote-text: #1e293b;
+    --cite-text: #64748b;
+    --muted-text: #94a3b8;
+    
+    /* Интерфейс клавиатуры и кода */
+    --kbd-bg: #e2e8f0;
+    --kbd-border: #cbd5e1;
+    --code-bg: #f1f5f9;
+    --code-text: #db2777;
+    --var-text: #c026d3;
+    --code-block-code: #38bdf8;
+    
+    /* Эффекты */
+    --blur-shadow: rgba(0, 0, 0, 0.5);
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-main);
+    line-height: 1.7;
+    margin: 0;
+    padding: 40px 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.typography-container {
+    max-width: 800px;
+    width: 100%;
+    background: var(--white);
+    padding: 50px;
+    border-radius: 16px;
+    box-shadow: 0 4px 30px var(--shadow-light);
+}
+
+h1, h2, h3 {
+    color: var(--heading-color);
+    font-weight: 800;
+    margin-top: 1.5em;
+    margin-bottom: 0.5em;
+}
+
+.text-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.text-badge {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--primary-color);
+    font-weight: 600;
+    background: var(--badge-bg);
+    padding: 4px 12px;
+    border-radius: 50px;
+}
+
+.main-title {
+    font-family: var(--font-serif);
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-top: 10px;
+    background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Буквица (Drop Cap) и Вводный текст */
+.lead-text {
+    font-size: 1.25rem;
+    color: var(--lead-text-color);
+    line-height: 1.6;
+}
+
+.lead-text::first-letter {
+    font-family: var(--font-serif);
+    font-size: 4.5rem;
+    font-weight: bold;
+    float: left;
+    margin-right: 12px;
+    line-height: 0.85;
+    color: var(--primary-color);
+}
+
+.text-separator {
+    border: 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--separator-color), transparent);
+    margin: 40px 0;
+}
+
+mark {
+    background-color: var(--mark-bg);
+    color: var(--mark-text);
+    padding: 0 4px;
+    border-radius: 4px;
+}
+
+del {
+    color: var(--del-text);
+    text-decoration-color: var(--del-decoration);
+}
+
+ins {
+    color: var(--ins-text);
+    text-decoration: none;
+    background-color: var(--ins-bg);
+    padding: 0 2px;
+}
+
+.custom-quote {
+    margin: 40px 0;
+    padding-left: 24px;
+    border-left: 4px solid var(--accent-color);
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.5rem;
+    color: var(--quote-text);
+}
+
+.custom-quote cite {
+    display: block;
+    font-family: var(--font-main);
+    font-style: normal;
+    font-size: 0.9rem;
+    color: var(--cite-text);
+    margin-top: 10px;
+}
+
+.cite-profession {
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    color: var(--muted-text);
+}
+
+.lists-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+@media (max-width: 600px) {
+    .lists-grid { grid-template-columns: 1fr; }
+}
+
+.styled-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+.styled-list li {
+    position: relative;
+    padding-left: 25px;
+    margin-bottom: 10px;
+}
+
+.styled-list li::before {
+    content: "✦";
+    position: absolute;
+    left: 0;
+    color: var(--primary-color);
+}
+
+.accent-word {
+    font-weight: 600;
+    border-bottom: 2px dashed var(--primary-color);
+}
+
+.styled-ordered-list {
+    list-style: none;
+    counter-reset: my-counter;
+    padding-left: 0;
+}
+
+.styled-ordered-list li {
+    counter-increment: my-counter;
+    position: relative;
+    padding-left: 35px;
+    margin-bottom: 12px;
+}
+
+.styled-ordered-list li::before {
+    content: counter(my-counter);
+    position: absolute;
+    left: 0;
+    top: 2px;
+    background: var(--heading-color);
+    color: var(--white);
+    font-size: 0.75rem;
+    font-weight: bold;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+kbd {
+    background: var(--kbd-bg);
+    border-radius: 4px;
+    border: 1px solid var(--kbd-border);
+    box-shadow: 0 2px 0 var(--kbd-border);
+    color: var(--text-color);
+    font-family: var(--font-code);
+    font-size: 0.85rem;
+    padding: 2px 6px;
+}
+
+code {
+    font-family: var(--font-code);
+    background-color: var(--code-bg);
+    color: var(--code-text);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.9em;
+}
+
+var {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: bold;
+    color: var(--var-text);
+}
+
+.code-block {
+    background: var(--heading-color);
+    color: var(--bg-color);
+    padding: 20px;
+    border-radius: 8px;
+    overflow-x: auto;
+    border-left: 4px solid var(--primary-color);
+}
+
+.code-block code {
+    background: transparent;
+    color: var(--code-block-code);
+    padding: 0;
+}
+
+/* Текстовые эффекты */
+.text-shadow-effect {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--white);
+    text-shadow: 2px 2px 0px var(--primary-color), 4px 4px 0px var(--accent-color);
+}
+
+.text-stroke-effect {
+    font-size: 2rem;
+    font-weight: 800;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--heading-color);
+}
+
+.text-blurred-effect {
+    color: transparent;
+    text-shadow: 0 0 8px var(--blur-shadow);
+    transition: text-shadow 0.3s ease, color 0.3s ease;
+    cursor: pointer;
+}
+
+.text-blurred-effect:hover {
+    color: var(--text-color);
+    text-shadow: none;
+}
+
+.description-list dt {
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-top: 15px;
+}
+
+.description-list dd {
+    margin-left: 0;
+    margin-bottom: 10px;
+    color: var(--cite-text);
+    font-size: 0.95rem;
+}

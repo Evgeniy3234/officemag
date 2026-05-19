@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <title>Форма</title>
+        <link rel="stylesheet" href="style.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com">
+        <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+    </head>
+    <script src="script.js" defer></script>
+    <body>
+        <div class="form-wrapper">
+            <div class="form-stack">
+                <div class="form-heading">
+                    <h1 class="form-heading-h">Заполните поля</h1>
+                    <span class="form-heading-span">ну пожалуйста</span>
+                </div>
+                <form class="main-form">
+                    <div class="form-container">
+                        <h2>Основное</h2>
+
+                        <div class="field-group">
+                            <label for="name">Имя</label>
+                            <input type="text" id="name" placeholder="по паспорту">
+                        </div>
+
+                        <div class="field-group">
+                            <label class="m-t-0" for="mood-color">Цвет вашего настроения</label>
+                            <div class="color-picker-wrapper">
+                                <input type="color" id="mood-color" value="#0000ff">
+                            </div>
+                        </div>
+
+                        <div class="yellow-section">
+                            <h2>Дополнительное</h2>
+
+                            <div class="field-group">
+                                <label for="comment">Комментарий</label>
+                                <textarea id="comment" placeholder="Напишите хоть что-нибудь.&#10;Если хотите, конечно."></textarea>
+                            </div>
+                        </div>
+
+                        <div class="selection-group">
+                            <label class="custom-radio">
+                                <input type="radio">
+                                <span class="radio-mark"></span>
+                                Ну а тут просто полежит радиобатон
+                            </label>
+
+                            <label class="custom-checkbox">
+                                <input type="checkbox" checked>
+                                <span class="check-mark"></span>
+                                <span class="text">Соглашаюсь на всё, что бы вы не придумали и осознаю, что это может означать <a href="#">что угодно</a></span>
+                            </label>
+                        </div>
+
+                        <button class="submit-button" type="submit" >Отправить все мои данные</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </body>
+</html>

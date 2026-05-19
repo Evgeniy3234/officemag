@@ -1,0 +1,358 @@
+:root {
+  --bg-grey: #dddce3;
+  --bg-white: #f6f6f7;
+  --bg-yellow: #fff8c2;
+  --text-dark: #111111;
+  --init-blue: #0000ff;
+  --init-purple: #5c45d9;
+  --border-grey: #d6d6d6;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-grey);
+    font-family: 'PT Sans', sans-serif;
+    margin: 0;
+    padding: 20px;
+}
+
+.form-wrapper {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.form-stack {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    z-index: 1;
+}
+
+.form-heading {
+    display: flex;
+    width: 100%;
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    padding: 0 10px;
+}
+
+.form-heading-h {
+    font-weight: 600;
+    font-size: 28px; 
+    margin: 0;
+}
+
+.form-heading-span {
+    font-weight: 600;
+    font-size: 16px;
+    color: #555;
+}
+
+/* Декоративный эффект стопки страниц */
+.form-stack::before,
+.form-stack::after {
+    content: "";
+    position: absolute;
+    background: var(--bg-white);
+    border: 1px solid var(--border-grey);
+    left: 4px;
+    right: 4px;
+    height: 10px;
+    border-radius: 2px;
+}
+
+.form-stack::before {
+    bottom: -4px; 
+    z-index: -1; 
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.form-stack::after {
+    bottom: -8px;
+    left: 8px; 
+    right: 8px;
+    z-index: -2;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+}
+
+.main-form {
+    background: var(--bg-white);
+    border: 1px solid var(--border-grey);
+    border-radius: 2px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    color: var(--text-dark);
+    width: 100%;
+    padding: 30px 0; /* Внутренние отступы теперь регулируются секциями */
+}
+
+/* Основная сетка формы (Две колонки: 30% и 70%) */
+.form-grid {
+    display: grid;
+    grid-template-columns: 30% 70%;
+    row-gap: 15px;
+    padding: 0 30px;
+    align-items: start;
+}
+
+.section-title {
+    grid-column: 2 / -1; /* Заголовок всегда начинается там же, где инпуты */
+    margin: 10px 0;
+    font-weight: 500;
+    font-size: 24px;
+    text-align: left;
+}
+
+/* Поля формы */
+.field-group {
+    display: content; /* Позволяет дочерним label и input участвовать в общей grid-сетке */
+}
+
+.field-group label {
+    grid-column: 1;
+    text-align: right;
+    padding-right: 20px;
+    padding-top: 6px;
+    font-size: 14px;
+    color: #333;
+}
+
+.input-control {
+    grid-column: 2;
+    width: 100%;
+    max-width: 300px; /* Ограничиваем длину инпутов, чтобы красиво смотрелось на десктопе */
+}
+
+.input-control input[type="text"], 
+.input-control textarea {
+    width: 100%;
+    padding: 6px 8px;
+    border: 1px solid #d1d1d1; 
+    border-top-color: #b5b5b5; 
+    border-radius: 2px;
+    font-family: 'PT Sans', sans-serif;
+    font-size: 14px;
+    background-color: #fff;
+    outline: none;
+    box-sizing: border-box;
+    box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.05);
+    transition: border-color 0.2s ease;
+}
+
+.input-control input:focus, 
+.input-control textarea:focus {
+    border-color: #8e78e6;
+}
+
+.input-control textarea {
+    height: 80px;
+    resize: vertical;
+}
+
+/* Кастомный Color Picker */
+.color-picker-wrapper {
+    display: inline-flex;
+    padding: 3px;
+    background: #fff;
+    border: 1px solid #d1d1d1;
+    border-top-color: #b5b5b5;
+    border-radius: 2px;
+    box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.1);
+}
+
+input[type="color"] {
+    appearance: none;
+    -webkit-appearance: none;
+    border: none;
+    cursor: pointer;
+    background: none;
+    width: 40px;
+    height: 20px;
+    padding: 0;
+}
+
+input[type="color"]::-webkit-color-swatch {
+    border: 1px solid rgba(0,0,0,0.1);
+    border-radius: 1px;
+}
+
+/* Желтая секция */
+.yellow-section {
+    background-color: var(--bg-yellow);
+    padding: 15px 0;
+    margin: 20px 0;
+    border-top: 1px solid rgba(0,0,0,0.03);
+    border-bottom: 1px solid rgba(0,0,0,0.03);
+}
+
+/* Группа чекбоксов и радио */
+.selection-group {
+    grid-column: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 10px 0;
+}
+
+.custom-radio, .custom-checkbox {
+    display: flex;
+    align-items: flex-start;
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 1.4;
+    position: relative;
+    user-select: none;
+    color: #333;
+}
+
+.custom-radio input, .custom-checkbox input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.radio-mark, .check-mark {
+    height: 16px;
+    width: 16px;
+    background-color: #fff;
+    border: 1px solid #d1d1d1;
+    margin-right: 10px;
+    margin-top: 2px;
+    flex-shrink: 0;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+    position: relative;
+}
+
+.radio-mark { border-radius: 50%; }
+.check-mark { border-radius: 2px; }
+
+.custom-radio input:checked ~ .radio-mark::after {
+    content: "";
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #555;
+}
+
+.custom-checkbox input:checked ~ .check-mark::after {
+    content: "✔";
+    position: absolute; 
+    color: #f39c12; 
+    font-size: 12px;
+    font-weight: bold;
+    top: -2px;
+    left: 2px;
+}
+
+.custom-checkbox a {
+    color: #4a4ae0;
+    text-decoration: underline;
+}
+
+/* Кнопка отправки */
+.action-group {
+    grid-column: 2;
+    margin-top: 10px;
+}
+
+.submit-button {
+    background: linear-gradient(to bottom, #8e78e6 0%, #6a4ee0 100%);
+    color: #ffffff;
+    font-family: 'PT Sans', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(106, 78, 224, 0.3); 
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.submit-button:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 6px rgba(106, 78, 224, 0.4);
+}
+
+
+/* ==========================================================================
+   АДАПТИВНОСТЬ (МЕДИА-ЗАПРОСЫ)
+   ========================================================================== */
+
+/* Планшеты (до 768px) */
+@media (max-width: 768px) {
+    .main-form {
+        padding: 20px 0;
+    }
+    .form-grid {
+        padding: 0 20px;
+    }
+    .input-control {
+        max-width: 100%; /* Поля растягиваются на доступную ширину */
+    }
+}
+
+/* Мобильные устройства (до 560px) — Перестраиваем сетку в одну колонку */
+@media (max-width: 560px) {
+    .form-heading {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+        margin-bottom: 20px;
+    }
+
+    .form-heading-h {
+        font-size: 24px;
+    }
+
+    /* Переключаем Grid на 1 колонку */
+    .form-grid {
+        grid-template-columns: 1fr;
+        row-gap: 12px;
+    }
+
+    .section-title {
+        grid-column: 1;
+        font-size: 20px;
+        margin-bottom: 5px;
+    }
+
+    .field-group label {
+        grid-column: 1;
+        text-align: left;
+        padding-right: 0;
+        padding-bottom: 4px;
+    }
+
+    .input-control {
+        grid-column: 1;
+    }
+
+    .selection-group {
+        grid-column: 1;
+        margin: 15px 0;
+    }
+
+    .action-group {
+        grid-column: 1;
+    }
+
+    .submit-button {
+        width: 100%; /* Кнопка во всю ширину экрана на мобилках */
+        text-align: center;
+    }
+    
+    .yellow-section {
+        padding: 10px 0;
+    }
+}

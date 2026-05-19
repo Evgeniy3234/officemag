@@ -1,0 +1,107 @@
+:root{
+  --bg-white: #e5e5e5;
+  --btn-red: #d15151;
+  --btn-green: #51d179;
+  --border-grey: #f0f0f0;
+
+  --btn-gr-from-red:#ff7b7b;
+  --btn-gr-to-red: #b52f2f;
+  --btn-gr-from-green:#7bff9d;
+  --btn-gr-to-green: #2fb554;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: var(--bg-white);
+  margin: 0;
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 200px;
+  height: 120px;
+}
+
+.switch__input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.switch__slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--btn-red); 
+  border-radius: 70px;
+  border: 16px solid var(--border-grey);
+  transition: background-color 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 
+    inset 0 10px 14px rgba(0, 0, 0, 0.35),
+    inset 0 -4px 6px rgba(255, 255, 255, 0.2),
+    0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.switch__slider::before {
+  content: "";
+  position: absolute;
+  height: 78px;
+  width: 78px;
+  left: 2px;
+  bottom: 6px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--btn-gr-from-red) 0%, var(--btn-gr-to-red) 100%);
+  
+  box-shadow: 
+    5px 12px 18px rgba(0, 0, 0, 0.5),
+    inset -4px -4px 8px rgba(0, 0, 0, 0.45),
+    inset 6px 6px 8px rgba(255, 255, 255, 0.45);
+    
+  transform: translateX(0) rotate(0deg);
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 2;
+}
+
+.switch__slider::after {
+  content: "";
+  position: absolute;
+  height: 78px;
+  width: 78px;
+  left: 2px;
+  bottom: 6px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--btn-gr-from-green) 0%, var(--btn-gr-to-green) 100%);
+  
+  box-shadow: 
+    inset -4px -4px 8px rgba(0, 0, 0, 0.45),
+    inset 6px 6px 8px rgba(255, 255, 255, 0.45);
+    
+  opacity: 0;
+  transform: translateX(0) rotate(0deg);
+  
+  transition: 
+    transform 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 3;
+}
+
+
+.switch__input:checked + .switch__slider {
+  background-color: var(--btn-green);
+}
+
+.switch__input:checked + .switch__slider::before {
+  transform: translateX(84px);
+}
+
+.switch__input:checked + .switch__slider::after {
+  transform: translateX(84px);
+  opacity: 1;
+}

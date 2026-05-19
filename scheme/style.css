@@ -1,0 +1,279 @@
+:root{
+  --white: #ffffff;
+  --bg-blue: #2d333b;
+  --text-dark: #000000;
+}
+
+body {
+    background-color: #2d333b;
+    color: var(--white);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 40px;
+    position: relative;
+    overflow: auto;
+}
+
+h1 {
+    font-size: 28px;
+    font-weight: normal;
+    margin-top: 0;
+    margin-bottom: 40px;
+    color: var(--white);
+}
+
+.schema-container {
+    position: relative;
+    width: 1000px;
+    height: 750px;
+}
+
+.block {
+    position: absolute;
+    background-color: var(--white);
+    color: var(--text-dark);
+    padding: 12px 20px;
+    font-size: 14px;
+    text-align: center;
+    min-width: 160px;
+    box-sizing: border-box;
+    z-index: 2;
+}
+
+/* Блоки */
+.b-alliksaar { 
+    left: 40px;  
+    top: 40px;  
+}
+.b-stanislav { 
+    left: 140px; 
+    top: 190px; 
+}
+.b-igor { 
+    left: 140px; 
+    top: 620px; 
+}
+.b-anton { 
+    left: 140px; 
+    top: 700px; 
+}
+
+.b-ludmila { 
+    left: 240px; 
+    top: 280px; 
+}
+.b-olga { 
+    left: 240px; 
+    top: 380px; 
+}
+.b-sergey { 
+    left: 240px; 
+    top: 530px; 
+}
+
+.b-duhast { 
+    left: 750px; 
+    top: 40px; 
+    min-width: 200px;  
+}
+.b-anastasia { 
+    left: 750px; 
+    top: 130px; 
+    min-width: 200px; 
+}
+.b-aleksandr { 
+    left: 750px; 
+    top: 200px; 
+    min-width: 200px; 
+}
+
+.b-dmitriy { 
+    left: 750px; 
+    top: 380px; 
+    min-width: 200px; 
+}
+.b-kristina { 
+    left: 750px; 
+    top: 470px; 
+    min-width: 200px; 
+}
+.b-maksim { 
+    left: 750px; 
+    top: 560px; 
+    min-width: 200px; 
+}
+
+
+.line {
+    position: absolute;
+    border: 0 solid var(--white);
+    z-index: 1;
+    box-sizing: border-box;
+}
+
+.arrow-to-right:after, 
+.arrow-to-left:after, 
+.arrow-to-top:after {
+    content: "";
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    border: solid var(--white);
+    background: transparent;
+    box-sizing: border-box;
+}
+.arrow-to-right:after {
+    border-width: 1px 1px 0 0;
+    right: 0px;
+    top: -4px;
+    transform: rotate(45deg);
+}
+.arrow-to-left:after {
+    border-width: 0 0 1px 1px;
+    left: 0px;
+    top: -4px;
+    transform: rotate(45deg);
+}
+.arrow-to-top:after {
+    border-width: 1px 0 0 1px;
+    left: -4px;
+    top: 0px;
+    transform: rotate(45deg);
+}
+
+/* Главный ствол от Алликсаара вниз до Антона */
+.l-alliksaar-trunk {
+    left: 120px; 
+    top: 88px;
+    width: 0px; 
+    height: 634px;
+    border-left-width: 1px;
+}
+
+/* Отводы ВПРАВО от ствола Алликсаара */
+.l-to-stanislav { 
+  left: 120px;
+  top: 220px; 
+  width: 20px;  
+  border-top-width: 1px; 
+}
+.l-to-igor { 
+  left: 120px; 
+  top: 641px; 
+  width: 20px;  
+  border-top-width: 1px; 
+}
+.l-to-anton { 
+  left: 120px; 
+  top: 721px; 
+  width: 20px;  
+  border-top-width: 1px; 
+}
+
+/* Ствол от Станислава вниз до Сергея Бруса */
+.l-stanislav-trunk {
+    left: 220px; 
+    top: 254px;
+    width: 0px;
+    height: 298px;
+    border-left-width: 1px;
+}
+
+/* Отводы ВПРАВО от ствола Станислава */
+.l-to-ludmila   { 
+    left: 220px; 
+    top: 310px; 
+    width: 20px;  
+    border-top-width: 1px; 
+}
+.l-to-olga      { 
+    left: 220px; 
+    top: 403px; 
+    width: 20px;  
+    border-top-width: 1px; 
+}
+.l-to-sergey    { left: 220px; 
+    top: 551px; 
+    width: 20px;  
+    border-top-width: 1px; 
+}
+
+/* ВЕРХНЯЯ ПРАВАЯ ГРУППА (Стрелки идут ВЛЕВО к Алликсаару) */
+/* Ду Хаст -> Алликсаар */
+.l-duhast-to-alliksaar {
+    left: 202px; 
+    top: 62px;
+    width: 548px; 
+    height: 20px;
+    border-top-width: 1px;
+}
+
+/* Анастасия -> врезается в линию Ду Хаста */
+.l-anastasia-up {
+    left: 710px; 
+    top: 62px;
+    width: 20px;
+    height: 90px;
+    border-right-width: 1px;
+}
+.l-anastasia-to-trunk { 
+    left: 730px; 
+    top: 151px; 
+    width: 20px; 
+    border-top-width: 1px; 
+}
+
+/* Александр Троян -> ВЛЕВО к Станиславу */
+.l-aleksandr-to-stanislav {
+    left: 302px; 
+    top: 220px;
+    width: 448px;
+    border-top-width: 1px;
+}
+
+/* НИЖНЯЯ ПРАВАЯ ГРУППА (Стрелки идут ВЛЕВО к Ольге) */
+.l-dmitriy-to-olga {
+    left: 402px; 
+    top: 402px;
+    width: 348px;
+    border-top-width: 1px;
+}
+.l-left-group-up {
+    left: 730px; 
+    top: 402px;
+    width: 0px; 
+    height: 180px;
+    border-left-width: 1px;
+}
+.l-kristina-to-trunk { 
+  left: 730px; 
+  top: 492px; 
+  width: 20px; 
+  border-top-width: 1px; 
+}
+.l-maksim-to-trunk-left   { 
+  left: 730px; 
+  top: 582px;
+   width: 20px; 
+   border-top-width: 1px; 
+}
+.l-maksim-to-trunk-right{
+    left: 950px; 
+    top: 582px; 
+    width: 20px; 
+    border-top-width: 1px;
+}
+.l-right-group-up{
+    left: 969px; 
+    top: 402px;
+    width: 0px; 
+    height: 180px;
+    border-left-width: 1px;
+}
+
+.l-to-dmitriy{
+    left: 950px; 
+    top: 402px; 
+    width: 20px; 
+    border-top-width: 1px;
+}
